@@ -1,0 +1,145 @@
+# ====================
+# 1. 操作系统 & 编辑器垃圾文件
+# ====================
+.DS_Store          # macOS
+Thumbs.db          # Windows
+*.swp             # Vim 临时文件
+*.swo             # Vim 临时文件
+*.suo             # Visual Studio 临时文件
+*.user            # Visual Studio 用户配置
+*.lock.wpr        # Windows Performance Recorder
+
+# ====================
+# 2. 编译/构建产物（禁止提交）
+# ====================
+# 通用构建目录
+dist/
+build/
+out/
+bin/
+target/
+
+# 语言相关构建文件
+*.o               # C/C++ 目标文件
+*.obj             # Windows 目标文件
+*.exe             # Windows 可执行文件
+*.dll             # Windows 动态库
+*.so              # Linux 动态库
+*.a               # 静态库
+*.class           # Java 字节码
+*.pyc             # Python 编译文件
+__pycache__/      # Python 缓存目录
+*.jar             # Java 打包文件
+*.war             # Web 应用打包文件
+*.ear             # Enterprise 应用打包文件
+
+# ====================
+# 3. 依赖目录（禁止提交）
+# ====================
+node_modules/     # Node.js 依赖
+vendor/           # Go 依赖（非模块化项目）
+bower_components/ # Bower 依赖
+.gradle/          # Gradle 缓存
+.idea/            # IntelliJ IDEA 配置
+*.iml             # IntelliJ 模块文件
+.classpath        # Eclipse 配置
+.project          # Eclipse 项目文件
+
+# ====================
+# 4. 日志 & 临时文件（禁止提交）
+# ====================
+*.log
+*.log.*
+*.out
+*.err
+*.tmp
+*.bak
+*.backup
+*~               # Emacs 临时文件
+.#*              # Emacs 临时文件
+
+# ====================
+# 5. 环境配置（敏感信息，禁止提交）
+# ====================
+.env
+*.env.local
+*.env.development
+*.env.production
+*.env.test
+.env.*
+.secret/
+*.key
+*.pem
+*.crt
+*.csr
+*.jks
+*.p12
+*.pfx
+
+# ====================
+# 6. 数据库文件（禁止提交）
+# ====================
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+
+# ====================
+# 7. 测试/覆盖率报告（禁止提交）
+# ====================
+coverage/
+.nyc_output/
+.pytest_cache/
+.mypy_cache/
+
+# ====================
+# 8. 文档（可选提交，需团队约定）
+# ====================
+# 默认忽略以下文档（如需提交，请删除对应行）
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+
+# ====================
+# 9. 文件大小限制检查（GitHub 规范）
+# ====================
+# ⚠️ 以下文件类型若超过 100MB 必须使用 Git LFS：
+#    - 视频（.mp4, .mov, .avi）
+#    - 音频（.mp3, .wav）
+#    - 大型数据集（.csv, .json, .sql）
+#    - 设计文件（.psd, .ai, .sketch）
+#    - 压缩包（.zip, .tar.gz, .rar）
+#
+# 示例（需手动添加到 .gitattributes）：
+# *.mp4 filter=lfs diff=lfs merge=lfs -text
+# *.psd filter=lfs diff=lfs merge=lfs -text
+
+# ====================
+# 10. 语言专用补充规则
+# ====================
+# --- Python ---
+venv/
+ENV/
+.venv/
+.spyderproject
+.spyderproject_bak
+
+# --- Node.js ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# package-lock.json  # 团队约定是否提交（推荐用 yarn.lock 替代）
+yarn.lock         # 必须提交
+
+# --- Java ---
+.mvn/
+mvnw
+mvnw.cmd
+# target/          # 已包含在通用规则中
+
+# --- Go ---
+*.mod             # 必须提交
+*.sum             # 必须提交
+/vendor/          # Go 1.11+ 模块化项目无需提交
+*.mp4
